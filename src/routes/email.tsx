@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { OutputPanel, PageHeader, Templates } from "@/components/shared";
-import { genEmail, type Tone } from "@/lib/simulate";
+import { genEmail, emailPrompt, type Tone } from "@/lib/simulate";
 import { useLocal } from "@/lib/use-local";
 
 export const Route = createFileRoute("/email")({
@@ -47,7 +47,7 @@ function EmailPage() {
           </div>
           <div className="flex gap-2"><Button type="submit">Generate email</Button><Button type="button" variant="outline" onClick={() => setF(empty)}>Reset form</Button></div>
         </form>
-        <OutputPanel value={out} onChange={setOut} onRegenerate={() => gen(seed + 1)} onClear={() => setOut("")} />
+        <OutputPanel value={out} onChange={setOut} onRegenerate={() => gen(seed + 1)} onClear={() => setOut("")} prompt={emailPrompt(f)} />
       </div>
     </div>
   );

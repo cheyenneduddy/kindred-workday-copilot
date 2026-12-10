@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { PageHeader, Templates } from "@/components/shared";
-import { genPlan, type PlanItem, type Task } from "@/lib/simulate";
+import { PageHeader, PromptBox, Templates } from "@/components/shared";
+import { genPlan, planPrompt, type PlanItem, type Task } from "@/lib/simulate";
 import { useLocal } from "@/lib/use-local";
 
 export const Route = createFileRoute("/tasks")({
@@ -69,6 +69,7 @@ function TasksPage() {
               <Button size="sm" variant="ghost" disabled={!plan.length} onClick={() => setPlan([])}><Trash2 className="h-4 w-4" />Clear</Button>
             </div>
           </div>
+          <PromptBox prompt={planPrompt(tasks, cfg.mode, cfg.hours, cfg.start)} />
           {!plan.length ? <div className="flex min-h-[200px] items-center justify-center rounded-xl border border-dashed text-sm text-muted-foreground">Your schedule will appear here.</div> : days.map((d) => (
             <div key={d} className="mb-4">
               <h3 className="mb-2 text-sm font-semibold text-muted-foreground">{d}</h3>

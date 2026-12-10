@@ -68,3 +68,11 @@ export function genResearch(o: { topic: string; text: string; url: string; focus
   const note = o.url && !o.text ? `\nNote: This demo cannot open websites. The URL (${o.url}) was not visited; paste the article text for a text-based summary.\n` : "";
   return `[SIMULATED RESULT — demo only, not real AI analysis]\n${note}\nSUMMARY\nAn overview of ${subject}${o.focus ? `, focusing on ${o.focus}` : ""}. ${sentences[0] ?? "This general outline is a template-based placeholder to illustrate the output format."}\n\nKEY FINDINGS\n${findings.join("\n")}\n\nINSIGHTS\n• Look for trade-offs between speed and quality.\n• Consider who benefits and who bears the risk.\n• Verify claims against primary sources.\n\nRECOMMENDATIONS\n1. Define a clear goal and success metric for ${subject}.\n2. Start with a small pilot and gather feedback.\n3. Review findings with a subject-matter expert before acting.`;
 }
+
+// Structured prompts shown to the user (what a real AI would be sent).
+export const emailPrompt = (o: { recipient: string; subject: string; purpose: string; points: string; tone: Tone }) =>
+  `ROLE: You are a workplace email assistant.\nTASK: Write a complete email.\nRECIPIENT: ${o.recipient || "-"}\nSUBJECT: ${o.subject || "-"}\nPURPOSE: ${o.purpose || "-"}\nKEY POINTS:\n${o.points || "-"}\nTONE: ${o.tone}\nFORMAT: Subject line, greeting, body, bullet key points, sign-off.`;
+export const planPrompt = (tasks: Task[], mode: string, hours: number, start: number) =>
+  `ROLE: You are a productivity planner.\nTASK: Build a ${mode} schedule.\nAVAILABLE: ${hours}h per day from ${start}:00\nTASKS:\n${tasks.map((t) => `- ${t.title} | ${t.hours}h | due ${t.deadline || "none"} | urgent: ${t.urgent ? "yes" : "no"} | important: ${t.important ? "yes" : "no"}`).join("\n") || "-"}\nRULES: Prioritise urgent + important first, respect deadlines, flag tasks that don't fit.`;
+export const researchPrompt = (o: { topic: string; text: string; url: string; focus: string }) =>
+  `ROLE: You are a research analyst.\nTASK: Analyse the source below.\nTOPIC: ${o.topic || "-"}\nURL: ${o.url || "-"}\nFOCUS: ${o.focus || "-"}\nSOURCE TEXT: ${o.text ? o.text.slice(0, 200) + (o.text.length > 200 ? "…" : "") : "-"}\nFORMAT: Summary, Key findings, Insights, Recommendations.`;

@@ -33,7 +33,7 @@ export function Templates({ items, onPick }: { items: { label: string }[]; onPic
   );
 }
 
-export function OutputPanel({ value, onChange, onRegenerate, onClear }: { value: string; onChange: (v: string) => void; onRegenerate: () => void; onClear: () => void }) {
+export function OutputPanel({ value, onChange, onRegenerate, onClear, prompt }: { prompt?: string; value: string; onChange: (v: string) => void; onRegenerate: () => void; onClear: () => void }) {
   return (
     <div className="rounded-2xl border bg-card p-5 shadow-soft">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -47,11 +47,22 @@ export function OutputPanel({ value, onChange, onRegenerate, onClear }: { value:
           <Button size="sm" variant="ghost" disabled={!value} onClick={onClear}><Trash2 className="h-4 w-4" />Clear</Button>
         </div>
       </div>
-      {value ? (
-        <Textarea aria-label="Generated output" value={value} onChange={(e) => onChange(e.target.value)} className="min-h-[360px] font-mono text-sm leading-relaxed" />
+      {prompt && <PromptBox prompt={prompt} />}
+      {value ? (<>
+        <Textarea aria-label="Generated output" value={value} onChange={(e) => onChange(e.target.value)} aria-describedby="edit-hint" className="min-h-[360px] font-mono text-sm leading-relaxed" />
+        <p id="edit-hint" className="mt-2 text-xs text-muted-foreground">You can edit this output directly before copying.</p></>
       ) : (
         <div className="flex min-h-[200px] items-center justify-center rounded-xl border border-dashed text-sm text-muted-foreground">Your generated result will appear here.</div>
       )}
     </div>
+  );
+}
+
+export function PromptBox({ prompt }: { prompt: string }) {
+  return (
+    <details className="mb-3 rounded-xl border bg-muted/50 p-3 text-xs">
+      <summary className="cursor-pointer font-medium">Structured AI prompt</summary>
+      <pre className="mt-2 whitespace-pre-wrap font-mono text-muted-foreground">{prompt}</pre>
+    </details>
   );
 }

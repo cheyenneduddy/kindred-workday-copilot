@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { OutputPanel, PageHeader, Templates } from "@/components/shared";
-import { genResearch } from "@/lib/simulate";
+import { genResearch, researchPrompt } from "@/lib/simulate";
 import { useLocal } from "@/lib/use-local";
 
 export const Route = createFileRoute("/research")({
@@ -38,7 +38,7 @@ function ResearchPage() {
           <div><Label htmlFor="fo">Focus (optional)</Label><Input id="fo" value={f.focus} onChange={set("focus")} /></div>
           <div className="flex gap-2"><Button type="submit">Analyse</Button><Button type="button" variant="outline" onClick={() => setF(empty)}>Reset form</Button></div>
         </form>
-        <OutputPanel value={out} onChange={setOut} onRegenerate={() => gen(seed + 1)} onClear={() => setOut("")} />
+        <OutputPanel value={out} onChange={setOut} onRegenerate={() => gen(seed + 1)} onClear={() => setOut("")} prompt={researchPrompt(f)} />
       </div>
     </div>
   );
