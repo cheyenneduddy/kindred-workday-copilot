@@ -54,7 +54,7 @@ export function genPlan(tasks: Task[], mode: "daily" | "weekly", hoursPerDay: nu
       out.push({ id: `${t.id}-${out.length}`, day: days[d] ?? "", time: `${fmt(s)}–${fmt(s + chunk)}`, title: t.title, priority: label(t), done: false });
       used += chunk; left -= chunk;
     }
-    if (d >= days.length && left > 0) out.push({ id: `${t.id}-x`, day: "Unscheduled", time: "—", title: `${t.title} (needs ${left}h more)`, priority: label(t), done: false });
+    if (d >= days.length && left > 0) out.push({ id: `${t.id}-x`, day: "Unscheduled", time: "—", title: left < Math.max(0.5, t.hours) ? `${t.title} (${left}h left over — not enough time)` : `${t.title} (${left}h — no time left in this plan)`, priority: label(t), done: false });
   }
   return out;
 }
