@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Frontend-only: all "AI" output is simulated in src/lib/simulate.ts and persisted with localStorage (src/lib/use-local.ts). Why: user asked for no backend, APIs or paid services.
